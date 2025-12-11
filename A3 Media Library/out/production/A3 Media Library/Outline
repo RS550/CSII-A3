@@ -1,0 +1,58 @@
+File I/O Media Library program
+
+Class structure
+    MediaItem  -> abstract class
+        Fields -> item Id
+               -> title
+        Method (Abstract) -> summary()
+
+
+        Book inherits MediaItem
+            Fields  -> Super (id, title)
+                    -> author
+                    -> year
+                    -> page count
+            Method Override -> summary()
+                    Print Book item info: 'Book, id, title, author, year, pageCount'
+
+        Movie inherits MediaItem
+                    Fields  -> Super (id, title)
+                            -> director
+                            -> year
+                            -> runtimeMinutes
+                    Method Override -> summary()
+                            Print Movie item info: 'Movie, id, title, director, year, runtimeMinutes'
+        Album inherits MediaItem
+                    Fields  -> Super (id, title)
+                            -> artist
+                            -> year
+                            -> trackCount
+                    Method Override -> summary()
+                            Print Album item info: 'Album, id, title, artist, year, trackCount'
+
+    Menu class
+    Fields:
+
+    Methods:
+        print all summaries
+        save to bin
+        save to csv
+        read from csv
+
+
+
+CSV File -> save as catalog.csv
+    one item per line: same format as summary print order:
+        Subclass, id, title, creator, year, count
+    Startup -> open and read file
+    Save -> override catalog.csv file
+
+Menu printout
+1) List All Items                   -> Print all item summaries
+2) Add Item                         -> prompt to input data required to make mediaItem object
+3) Save                             -> override catalog.csv file
+4) Export Catalog to Binary File    -> export in in same format as the csv file but save to catalog.bin
+5) Exit                             -> Save and quit
+
+still need -
+incrementing subclass id, store in constructor for each
